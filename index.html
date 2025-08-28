@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Your Name</title>
+  <style>
+    html,body{
+        scroll-behavior: smooth;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .typing {
+  font-size: 2.5rem;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid white;  /* blinking cursor */
+  width: 0;
+  display: inline-block;
+  margin: auto;
+  animation: typing 3s steps(20, end) forwards, blink 0.7s step-end infinite;
+animation-fill-mode:forwards;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 16ch; }  /* adjust based on name length */
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+.typing.finished{
+    border-right:none;
+}
+
+    header h1 { margin: 10px 0; }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+    }
+    nav a::after{
+        content:"";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0%;
+        height: 2px;
+        background: #ffd700;
+        transition: width 0.3s ease;
+    }
+    nav a:hover{
+        color: #ffd700;
+        transition: 0.3s ease;
+    }
+    nav a:hover::after{
+        width:100%;
+    }
+    header p {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 3.2s; /* starts after name typing ends */
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+header p {
+  opacity: 0;
+}
+
+header p:nth-of-type(1) {
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 3.2s; /* starts after name typing */
+}
+
+header p:nth-of-type(2) {
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 4s; /* comes slightly later */
+}
+
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    h2 {
+      display: block;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card h3 { margin: 10px 0; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      color: white;
+    }
+     .card a {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border: 2px solid black;
+  color: black;
+  transition: 0.3s;
+  font-weight:bold;
+}
+
+.card a:hover {
+  background: black;
+  color: white;
+  border: none;
+}
+
+
+    section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class = "typing">Senthilkumar S B</h1>
+    <p>Frontend Developer, UI/UX Designer & AWS Solution Architect</p>
+    <p>Blending design and code to craft digital experiences that are simple, scalable, and delightful to use.</p>
+    <nav>
+      <a href="#design">UI/UX</a>
+      <a href="#development">Frontend</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- UI/UX Section -->
+  <section id="design">
+    <h2>UI/UX Design Projects</h2>
+    <div class="projects">
+      <div class="card">
+  <img src="images/To-Do App Preview.png" alt="To-Do App Design" style="width:100%; border-radius:8px;">
+  <h3>To-Do App UI</h3>
+  <p>Designed a clean and minimal task manager in Figma with focus on usability and productivity.</p>
+  <a href="https://www.figma.com/design/TGrfmqxmYJGK5I6mMcWbbZ/Todo-App?node-id=0-1&t=1ZOdOxomUf72qs3s-1" target="_blank">View Design</a>
+</div>
+
+      <div class="card">
+        <img src="images/jewellery-preview.png" alt="Jewellery-App" style="width:100%; border-radius:8px;">
+        <h3>Jewellery Shopping App</h3>
+        <p>Designed a modern jewellery shopping app in Figma with elegant product pages, filters, and a smooth checkout flow. Focused on a premium look and easy browsing experience.</p>
+        <a href="https://www.figma.com/design/nexImk0O9JwJgNvFLkv8jA/Jewellery-app-demo?node-id=0-1&t=RdtF4M3Mu3P61xh2-1">View Prototype</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Development Section -->
+  <section id="development">
+    <h2>Frontend Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>company Website</h3>
+        <p>Developed a responsive business website in React using HTML and CSS components. Focused on mobile-first design and clean UI.</p>
+        <p>Currently updating this project; live demo coming soon</p>
+        <a href="">Live Demo</a> | <a href="https://github.com/obitosen/Company-Website" target="_blank">GitHub</a>
+      </div>
+      <div class="card">
+        <h3>Portfolio Website</h3>
+        <p>This website! Developed in HTML/CSS.
+        </p><br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <a href="">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m Senthilkumar S B, a motivated UI/UX Designer and Frontend Developer with a passion for blending creative design with technical development. Over the past year, I’ve worked on projects that range from UI/UX design in Figma (wireframing, prototyping, and end-to-end app flows) to frontend development in HTML, CSS, JavaScript, and React.
+
+I recently completed an internship as a Frontend Developer Intern at Unified Mentor, where I built multiple web development projects that strengthened my skills in responsive design and interactive interfaces. Alongside development, I’ve also explored UX design challenges, such as designing a To-Do app UI for Zylentrix and a Jewellery Shop App in Figma, focusing on clean, user-friendly experiences.
+
+Beyond design and development, I have professional exposure as a Management Consultant Trainee at VRS CERT, where I contributed to UX testing of internal tools, as well as data handling, documentation, and client reporting. This experience improved my eye for detail, collaboration skills, and ability to align technical solutions with business needs.
+
+My technical toolkit includes Figma, HTML5, CSS3, JavaScript, React (basics), AWS, Docker, and Kubernetes. I’m especially interested in building scalable, user-centric, and visually appealing web solutions that deliver both functionality and great user experience.
+
+Outside of work, I enjoy experimenting with new design trends, improving my coding skills, and creating side projects like music players and interactive maps. I believe in continuous learning and see myself evolving into a professional who bridges the gap between design creativity and technical implementation.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: sbsenthilkumar10@gmail.com</p>
+    <p>LinkedIn: <a href="#">linkedin.com/in/yourprofile</a></p>
+    <p>GitHub: <a href="#">github.com/yourprofile</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Your Name | Designed & Developed by Me</p>
+  </footer>
+<script>
+  const typing = document.querySelector('.typing');
+  typing.addEventListener('animationend', () => {
+    typing.classList.add('finished');
+  });
+</script>
+
+</body>
+</html>
